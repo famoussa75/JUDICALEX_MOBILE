@@ -75,6 +75,16 @@ class NotificationFetcher {
 
   /// Appelle l’API pour récupérer les notifications et les stocker localement
   static Future<void> fetchAndSaveNotifications(BuildContext context) async {
+
+    // 🔹 Étape 1 : afficher un loader temporaire
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const Center(
+        child: CircularProgressIndicator(color: Colors.black54),
+      ),
+    );
+
     try {
       final dbHelper = DatabaseHelper();
       String? token = await dbHelper.getToken();
@@ -153,6 +163,8 @@ class NotificationFetcher {
     } catch (e) {
       debugPrint("❌ Erreur lors du fetch des notifications: $e");
     }
+    // 🔹 Étape 4 : fermer le loader
+    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
   }
 }
 

@@ -10,7 +10,10 @@ import '../../model/user_model.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+import '../../widget/google_login.dart';
 import '../../widget/user_provider.dart';
+
+import 'package:google_sign_in/google_sign_in.dart';
 
 
 class Login extends StatefulWidget {
@@ -100,6 +103,7 @@ class _LoginState extends State<Login> {
   //   _showErrorDialog(context);
   // }
   //}
+
 
   bool showLoginForm = true; // 👈 par défaut on affiche connexion
   void _showErrorDialog(BuildContext context) {
@@ -340,7 +344,10 @@ class _LoginState extends State<Login> {
                   children:  [
                     GestureDetector(
                       onTap: () {
-                        print("Connexion avec Google");
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (_) => const LoginScreen()),
+                        );
                       },
                       child: Column(
                         children: [
@@ -348,9 +355,12 @@ class _LoginState extends State<Login> {
                             "images/google.png",
                             height: 35,
                           ),
+                          const SizedBox(height: 5),
                         ],
                       ),
                     ),
+
+
                     ///  Icon(Icons.g_mobiledata_rounded, color: Colors.red, size: 70),
                     const SizedBox(width: 20),
                     const Icon(Icons.facebook, color: Colors.blue, size: 40),

@@ -164,7 +164,7 @@ class CustomNavigatorState extends State<CustomNavigator> with RouteAware {
           children: [
             GestureDetector(onTap: () => onTabTapped(0), child: buildNavItem(index: 0, iconData: Icons.home, label: "Accueil")),
             GestureDetector(onTap: () => onTabTapped(1), child: buildNavItem(index: 1, iconData: Icons.balance_sharp, label: "Rôles")),
-            GestureDetector(onTap: () => onTabTapped(2), child: buildNavItem(index: 2, iconData: Icons.card_travel, label: "Mes Affaires")),
+            ///GestureDetector(onTap: () => onTabTapped(2), child: buildNavItem(index: 2, iconData: Icons.card_travel, label: "Mes Affaires")),
             GestureDetector(
               onTap: () {
                 setState(() => _currentIndex = 5);

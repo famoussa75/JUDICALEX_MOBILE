@@ -1,10 +1,10 @@
 // role_detail.dart
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+///import 'package:provider/provider.dart';
 import '../../db/base_sqlite.dart';
 import '../../widget/notifications.dart';
-import '../../widget/user_provider.dart';
+///import '../../widget/user_provider.dart';
 import '../API/api.role_details.dart';
 
 class RolesDetail extends StatefulWidget {
@@ -299,7 +299,7 @@ class RolesDetailState extends State<RolesDetail> {
                     ],
                   ),
                 ),
-
+                /*
                 Padding(
                   padding: const EdgeInsets.all(15),
                   child: Row(
@@ -361,7 +361,7 @@ class RolesDetailState extends State<RolesDetail> {
                     ],
                   ),
                 ),
-
+                 */
                 roleDetails != null && roleDetails!.isNotEmpty
                     ? ListView.builder(
                   shrinkWrap: true,
@@ -380,6 +380,7 @@ class RolesDetailState extends State<RolesDetail> {
               ],
             ),
           ),
+          /*
           SafeArea(
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
@@ -585,6 +586,8 @@ class RolesDetailState extends State<RolesDetail> {
               ),
             ),
           )
+
+           */
         ],
       ),
     );
@@ -662,6 +665,7 @@ class RolesDetailState extends State<RolesDetail> {
                       ],
                     ),
                   ),
+                  /*
                   Checkbox(
                     value: isCheckedList[index],
                     activeColor: const Color(0xFFDFB23D) ,
@@ -674,6 +678,8 @@ class RolesDetailState extends State<RolesDetail> {
                       });
                     },
                   ),
+
+                   */
                 ],
               ),
               const SizedBox(height: 4),

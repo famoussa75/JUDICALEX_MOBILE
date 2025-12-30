@@ -483,70 +483,73 @@ class NewsState extends State<News> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundImage: (posts['author'] != null &&
-                                posts['author']['groups'] != null &&
-                                (posts['author']['groups'] as List).contains('Contributeur') &&
-                                posts['author']['photo'] != null)
-                                ? NetworkImage(posts['author']['photo'])
-                                : const AssetImage('images/logo-icon.png') as ImageProvider,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            (posts['author'] != null &&
-                                posts['author']['groups'] != null &&
-                                (posts['author']['groups'] as List).contains('Contributeur'))
-                                ? "${posts['author']['first_name'] ?? ''} ${posts['author']['last_name'] ?? ''}"
-                                : "Judicalex Guinée",
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12,
+                      Padding(
+                        padding:const EdgeInsets.all(5),
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 20,
+                              backgroundImage: (posts['author'] != null &&
+                                  posts['author']['groups'] != null &&
+                                  (posts['author']['groups'] as List).contains('Contributeur') &&
+                                  posts['author']['photo'] != null)
+                                  ? NetworkImage(posts['author']['photo'])
+                                  : const AssetImage('images/logo-icon.png') as ImageProvider,
                             ),
-                          ),
-                          const SizedBox(width: 10,),
-                          Text(
-                            timeago.format(
-                              DateTime.parse(posts['created_at']),
-                              locale: 'fr_short',
+                            const SizedBox(width: 8),
+                            Text(
+                              (posts['author'] != null &&
+                                  posts['author']['groups'] != null &&
+                                  (posts['author']['groups'] as List).contains('Contributeur'))
+                                  ? "${posts['author']['first_name'] ?? ''} ${posts['author']['last_name'] ?? ''}"
+                                  : "Judicalex Guinée",
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
                             ),
-                            style: const TextStyle(color: Colors.grey, fontSize: 12),
-                          ),
-                          const Spacer(),
-                          Expanded(
-                            child: Container(
+                            const SizedBox(width: 10,),
+                            Text(
+                              timeago.format(
+                                DateTime.parse(posts['created_at']),
+                                locale: 'fr_short',
+                              ),
+                              style: const TextStyle(color: Colors.grey, fontSize: 12),
+                            ),
+                            const Spacer(),
+                            Expanded(
+                              child: Container(
 
-                              padding: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [Color(0xFF1e293b), Colors.white],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    (posts['author'] != null &&
-                                        posts['author']['groups'] != null &&
-                                        (posts['author']['groups'] as List).contains('Contributeur'))
-                                        ? "Contribution"
-                                        : "News",
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                      fontSize: 10,
-                                    ),
+                                padding: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [Color(0xFF1e293b), Colors.white],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
                                   ),
-                                ],
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      (posts['author'] != null &&
+                                          posts['author']['groups'] != null &&
+                                          (posts['author']['groups'] as List).contains('Contributeur'))
+                                          ? "Contribution"
+                                          : "News",
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       ListTile(
                         title: Text(
